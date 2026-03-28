@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GCSE Maths Practice ✏️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <!-- ── SETUP SCREEN ── -->
+    <div id="screen-setup" class="screen active">
+      <div class="hero-blob"></div>
+      <div class="card setup-card">
+        <div class="logo">📐</div>
+        <h1>GCSE Maths<br /><span class="accent">Practice</span></h1>
+        <p class="subtitle">Edexcel (9-1) · Powered by AI</p>
+
+        <div class="form-group">
+          <label>How many questions?</label>
+          <div class="stepper">
+            <button class="step-btn" onclick="step('num', -1)">−</button>
+            <span id="num-display">5</span>
+            <button class="step-btn" onclick="step('num', 1)">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Target grade</label>
+          <div class="grade-picker">
+            <button class="grade-btn" data-grade="1">1</button>
+            <button class="grade-btn" data-grade="2">2</button>
+            <button class="grade-btn" data-grade="3">3</button>
+            <button class="grade-btn selected" data-grade="4">4</button>
+            <button class="grade-btn" data-grade="5">5</button>
+            <button class="grade-btn" data-grade="6">6</button>
+            <button class="grade-btn" data-grade="7">7</button>
+            <button class="grade-btn" data-grade="8">8</button>
+            <button class="grade-btn" data-grade="9">9</button>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="startSession()">
+          Let's go 🚀
+        </button>
+      </div>
+    </div>
+
+    <!-- ── LOADING SCREEN ── -->
+    <div id="screen-loading" class="screen">
+      <div class="loader-wrap">
+        <div class="spinner"></div>
+        <p id="loading-msg">Generating your question…</p>
+      </div>
+    </div>
+
+    <!-- ── QUESTION SCREEN ── -->
+    <div id="screen-question" class="screen">
+      <div class="top-bar">
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span id="progress-label">Q 1 / 5</span>
+        </div>
+        <div id="score-badge" class="score-badge">0 / 0</div>
+      </div>
+
+      <div class="card question-card">
+        <div class="q-meta">
+          <span class="topic-pill" id="q-topic">Topic</span>
+          <span class="marks-pill" id="q-marks">3 marks</span>
+          <span class="calc-pill" id="q-calc">🚫 No calculator</span>
+        </div>
+
+        <div class="q-text" id="q-text">Question text here.</div>
+
+        <div class="concepts-row" id="concepts-row"></div>
+
+        <label class="answer-label">Your working & answer</label>
+        <textarea
+          id="answer-box"
+          class="answer-box"
+          rows="6"
+          placeholder="Write your working here… (you can use x^2 for powers)"
+        ></textarea>
+
+        <div class="action-row">
+          <button class="btn-ghost" onclick="skipQuestion()">Skip ⏭</button>
+          <button class="btn-primary" onclick="submitAnswer()">
+            Submit ✅
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FEEDBACK SCREEN ── -->
+    <div id="screen-feedback" class="screen">
+      <div class="top-bar">
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill-fb"></div>
+          </div>
+          <span id="progress-label-fb">Q 1 / 5</span>
+        </div>
+        <div id="score-badge-fb" class="score-badge">0 / 0</div>
+      </div>
+
+      <div class="card feedback-card">
+        <div class="result-header" id="result-header">
+          <span class="result-emoji" id="result-emoji">🌟</span>
+          <div>
+            <div class="result-label" id="result-label">Correct</div>
+            <div class="result-marks" id="result-marks">3 / 3 marks</div>
+          </div>
+        </div>
+
+        <div class="feedback-section">
+          <h3>💬 Feedback</h3>
+          <p id="fb-feedback"></p>
+        </div>
+
+        <div class="feedback-section" id="correction-section">
+          <h3>📖 Correction</h3>
+          <p id="fb-correction"></p>
+        </div>
+
+        <details class="solution-details">
+          <summary>👀 See full worked solution</summary>
+          <p id="fb-solution"></p>
+        </details>
+
+        <button class="btn-primary full-width" onclick="nextQuestion()">
+          Next question →
+        </button>
+      </div>
+    </div>
+
+    <!-- ── ANALYSIS SCREEN ── -->
+    <div id="screen-analysis" class="screen">
+      <div class="card analysis-card">
+        <div class="logo">🏆</div>
+        <h2>Session Complete!</h2>
+
+        <div class="score-circle-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52" />
+            <circle
+              class="ring-fg"
+              id="ring-fg"
+              cx="60"
+              cy="60"
+              r="52"
+              stroke-dasharray="326.7"
+              stroke-dashoffset="326.7"
+            />
+          </svg>
+          <div class="score-circle-text">
+            <span id="pct-num">0</span><span class="pct-sign">%</span>
+          </div>
+        </div>
+
+        <p class="marks-summary" id="marks-summary">0 / 0 marks</p>
+
+        <div id="topic-results" class="topic-results"></div>
+
+        <div class="analysis-text" id="analysis-text">
+          <div class="spinner small"></div>
+        </div>
+
+        <blockquote class="quote" id="quote-text"></blockquote>
+
+        <button class="btn-primary full-width" onclick="resetApp()">
+          Play again 🔄
+        </button>
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
